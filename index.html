@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Note — Desktop Research</title>
+<style>
+  :root{
+    --ink:#1c2321;
+    --paper:#eef0ea;
+    --line:#c9cfc2;
+    --field:#2f4d3a;
+    --field-dim:#5b7862;
+    --flag:#a8471f;
+    --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+    --serif: "Source Serif 4", Georgia, serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.4;
+  }
+  header{
+    padding:2.5rem 1.5rem 1.5rem;
+    max-width:760px;
+    margin:0 auto;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--field-dim);
+  }
+  h1{
+    font-size:1.9rem;
+    margin:0.3rem 0 0.4rem;
+    font-weight:600;
+  }
+  .sub{
+    color:#41473f;
+    font-size:0.95rem;
+    max-width:52ch;
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:1.5rem;
+  }
+  .postcode-bar{
+    display:flex;
+    gap:0.6rem;
+    margin:1.5rem 0 2rem;
+    border:1px solid var(--field);
+    background:#fff;
+    padding:0.6rem;
+  }
+  .postcode-bar input{
+    flex:1;
+    border:none;
+    font-family:var(--mono);
+    font-size:1rem;
+    padding:0.4rem 0.5rem;
+    text-transform:uppercase;
+    outline:none;
+    background:transparent;
+  }
+  .postcode-bar button{
+    border:none;
+    background:var(--field);
+    color:var(--paper);
+    font-family:var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:0.6rem 1rem;
+    cursor:pointer;
+  }
+  .postcode-bar button:hover{background:#213a2c;}
+  .hint{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--field-dim);
+    margin:-1.5rem 0 2rem;
+  }
+  .group-label{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--field-dim);
+    margin:2rem 0 0.6rem;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .group-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  ul.tools{list-style:none;margin:0;padding:0;}
+  li.tool{
+    border-bottom:1px solid var(--line);
+  }
+  .tool a{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1rem;
+    padding:0.85rem 0.2rem;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .tool a:hover .name{color:var(--field);}
+  .tool a:hover{background:#e2e6da;}
+  .name{
+    font-weight:600;
+    font-size:1rem;
+  }
+  .note{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--field-dim);
+    white-space:nowrap;
+  }
+  footer{
+    max-width:760px;
+    margin:2.5rem auto 3rem;
+    padding:0 1.5rem;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--field-dim);
+  }
+  .flag{
+    border-left:3px solid var(--flag);
+    background:#f3e6dd;
+    padding:0.7rem 0.9rem;
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:#5c2b12;
+    margin-top:1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Site Note · Desktop Research</div>
+  <h1>Property Desktop Research</h1>
+  <div class="sub">Ten screen-grab checks, one postcode at a time. Enter a postcode, then open each link in turn.</div>
+</header>
+
+<main>
+  <div class="postcode-bar">
+    <input type="text" id="postcode" placeholder="e.g. BH1 2AB" autocomplete="off">
+    <button onclick="setPostcode()">Set</button>
+  </div>
+  <div class="hint" id="pc-status">No postcode set — links will open unfilled.</div>
+
+  <div class="group-label">Screen-grab checks</div>
+  <ul class="tools" id="tool-list"></ul>
+
+  <div class="flag">Note: credentials for Land Registry / contract logins were on the old Wix page in plain text. Keep those out of this page — store separately.</div>
+</main>
+
+<footer>
+  Built for Thornes Chartered Surveyors — replaces public link list.
+</footer>
+
+<script>
+  const tools = [
+    { name: "Flood Risk", note: "current + future risk", base: "https://check-long-term-flood-risk.service.gov.uk/postcode?postcode=" },
+    { name: "EPC Register", note: "save PDF + screenshot p1", base: "https://find-energy-certificate.digital.communities.gov.uk/find-a-certificate/search-by-postcode?postcode=" },
+    { name: "Geology Viewer", note: "BGS", base: "https://geologyviewer.bgs.ac.uk/" },
+    { name: "Radon Map", note: "ukradon.org", base: "http://www.ukradon.org/information/ukmaps" },
+    { name: "Broadband & Mobile Checker", note: "Ofcom, BB speed", base: "https://checker.ofcom.org.uk/en-gb/broadband-coverage?postcode=" },
+    { name: "Tree Preservation Orders", note: "BCP Council", base: "https://www.bcpcouncil.gov.uk/Planning-and-building-control/Urban-design-trees-and-conservation/tree-preservation-orders/Tree-preservation-orders-and-trees-in-conservation-areas.aspx" },
+    { name: "Envirodata", note: "Groundsure", base: "https://www.groundsure.io/" },
+    { name: "Conservation Areas", note: "BCP Council map", base: "https://bcpcouncil.maps.arcgis.com/apps/webappviewer/index.html?id=e3c380d81a3e4b028a20fcbb2c160682" },
+    { name: "FENSA", note: "window certificate", base: "https://www.fensa.org.uk/fensa-certificate" },
+    { name: "Invasive Plant Map", note: "innsmapper.org", base: "https://innsmapper.org/map" }
+  ];
+
+  const list = document.getElementById("tool-list");
+  const status = document.getElementById("pc-status");
+
+  function render(postcode) {
+    list.innerHTML = "";
+    tools.forEach(t => {
+      const li = document.createElement("li");
+      li.className = "tool";
+      const a = document.createElement("a");
+      const url = (postcode && t.base.includes("postcode="))
+        ? t.base + encodeURIComponent(postcode)
+        : t.base;
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `<span class="name">${t.name}</span><span class="note">${t.note}</span>`;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+
+  function setPostcode() {
+    const pc = document.getElementById("postcode").value.trim();
+    if (pc) {
+      status.textContent = "Postcode set: " + pc.toUpperCase() + " — links will pre-fill where supported.";
+    } else {
+      status.textContent = "No postcode set — links will open unfilled.";
+    }
+    render(pc);
+  }
+
+  document.getElementById("postcode").addEventListener("keydown", e => {
+    if (e.key === "Enter") setPostcode();
+  });
+
+  render("");
+</script>
+
+</body>
+</html>
